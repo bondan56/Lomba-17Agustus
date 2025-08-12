@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lomba Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+            --danger-color: #e74c3c;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 4rem 0;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .countdown {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 15px 15px 0 0 !important;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-success {
+            background-color: var(--secondary-color);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .highlight-card {
+            border-left: 5px solid var(--secondary-color);
+        }
+        
+        .tab-content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-tabs .nav-link {
+            border: none;
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+        
+        .nav-tabs .nav-link.active {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+            background-color: transparent;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-trophy me-2"></i>Lomba kampoeng Waringin 
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#daftar">Daftar Lomba</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#jadwal">Jadwal</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#peserta">Peserta</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#pemenang">Pemenang</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#kontak">Kontak</a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-outline-primary" href="admin.html">Login Panitia</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold">Lomba Kampoeng Waringin</h1>
+            <p class="lead">Kompetisi bergengsi untuk menunjukkan bakat dan kreativitas Anda</p>
+            <div class="countdown">
+                <div id="countdown-timer" class="d-flex justify-content-center gap-3">
+                    <div><span id="days">00</span><br>Hari</div>
+                    <div><span id="hours">00</span><br>Jam</div>
+                    <div><span id="minutes">00</span><br>Menit</div>
+                    <div><span id="seconds">00</span><br>Detik</div>
+                </div>
+            </div>
+            <a href="#daftar" class="btn btn-light btn-lg mt-3">Daftar Sekarang</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <!-- Highlight Lomba -->
+        <section class="mb-5">
+            <h2 class="text-center mb-4">Lomba Unggulan</h2>
+            <div class="row" id="highlight-lomba">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Tabs Navigation -->
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="daftar-tab" data-bs-toggle="tab" data-bs-target="#daftar" type="button">Daftar Lomba</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="jadwal-tab" data-bs-toggle="tab" data-bs-target="#jadwal" type="button">Jadwal Lomba</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="peserta-tab" data-bs-toggle="tab" data-bs-target="#peserta" type="button">Peserta Terdaftar</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pemenang-tab" data-bs-toggle="tab" data-bs-target="#pemenang" type="button">Pengumuman Pemenang</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="kontak-tab" data-bs-toggle="tab" data-bs-target="#kontak" type="button">Kontak Panitia</button>
+            </li>
+        </ul>
+
+        <!-- Tabs Content -->
+        <div class="tab-content" id="myTabContent">
+            <!-- Daftar Lomba Tab -->
+            <div class="tab-pane fade show active" id="daftar" role="tabpanel">
+                <h3 class="mb-4">Form Pendaftaran Lomba</h3>
+                <form id="registrationForm">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="competition" class="form-label">Pilih Lomba</label>
+                                <select class="form-select" id="competition" required>
+                                    <option value="" selected disabled>-- Pilih Lomba --</option>
+                                    <!-- Will be populated by JavaScript -->
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="fullName" class="form-label">Nama Lengkap</label>
+                                <input type="text" class="form-control" id="fullName" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Nomor Telepon</label>
+                                <input type="tel" class="form-control" id="phone" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="institution" class="form-label">Asal Sekolah/Institusi</label>
+                                <input type="text" class="form-control" id="institution" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="address" class="form-label">Alamat</label>
+                                <textarea class="form-control" id="address" rows="3" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="terms" required>
+                                    <label class="form-check-label" for="terms">
+                                        Saya menyetujui syarat dan ketentuan yang berlaku
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Daftar Sekarang</button>
+                </form>
+                <div id="registrationSuccess" class="alert alert-success mt-3 d-none">
+                    Pendaftaran berhasil! Data Anda sedang diverifikasi oleh panitia.
+                </div>
+            </div>
+
+            <!-- Jadwal Lomba Tab -->
+            <div class="tab-pane fade" id="jadwal" role="tabpanel">
+                <h3 class="mb-4">Jadwal Lomba</h3>
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Lomba</th>
+                                <th>Tanggal</th>
+                                <th>Waktu</th>
+                                <th>Lokasi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleTable">
+                            <!-- Will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Peserta Terdaftar Tab -->
+            <div class="tab-pane fade" id="peserta" role="tabpanel">
+                <h3 class="mb-4">Peserta Terdaftar</h3>
+                <div class="mb-3">
+                    <input type="text" class="form-control" id="participantSearch" placeholder="Cari peserta...">
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>No</th>
+                                <th>Nama</th>
+                                <th>Lomba</th>
+                                <th>Asal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="participantTable">
+                            <!-- Will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Pengumuman Pemenang Tab -->
+            <div class="tab-pane fade" id="pemenang" role="tabpanel">
+                <h3 class="mb-4">Pengumuman Pemenang</h3>
+                <div id="winnersList" class="row">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Kontak Panitia Tab -->
+            <div class="tab-pane fade" id="kontak" role="tabpanel">
+                <h3 class="mb-4">Kontak Panitia</h3>
+                <div class="row" id="contactList">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5><i class="fas fa-trophy me-2"></i>Lomba kampoeng Waringin</h5>
+                    <p>Kompetisi tahunan untuk menampilkan bakat dan kreativitas generasi muda Indonesia.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="text-white">Beranda</a></li>
+                        <li><a href="#daftar" class="text-white">Daftar Lomba</a></li>
+                        <li><a href="#jadwal" class="text-white">Jadwal</a></li>
+                        <li><a href="#pemenang" class="text-white">Pemenang</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Kontak</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-envelope me-2"></i> info@karangTunaBinaPemuda.com</li>
+                        <li><i class="fas fa-phone me-2"></i> +62 123 4567 890</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Jl.Pondok Betung Raya, Kota Tangerang  Selatan</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 Lomba Kampung Waringin. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase and other JS -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBKEFWHPQsP0WPeYyOIqIrf2IC9CWAk12E",
+            authDomain: "lomba17an-a28c1.firebaseapp.com",
+            projectId: "lomba17an-a28c1",
+            storageBucket: "lomba17an-a28c1.firebasestorage.app",
+            messagingSenderId: "692368510971",
+            appId: "1:692368510971:web:80027281249f1cff80c55e"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        // Countdown to event
+        function updateCountdown() {
+            const eventDate = new Date('2023-12-15T09:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Load competition data for dropdown
+        function loadCompetitions() {
+            db.collection('lomba').get().then((querySnapshot) => {
+                const competitionSelect = document.getElementById('competition');
+                const highlightSection = document.getElementById('highlight-lomba');
+                
+                querySnapshot.forEach((doc, index) => {
+                    const data = doc.data();
+                    
+                    // Add to dropdown
+                    const option = document.createElement('option');
+                    option.value = doc.id;
+                    option.textContent = data.nama;
+                    competitionSelect.appendChild(option);
+                    
+                    // Add to highlight section (first 3 competitions)
+                    if (index < 3) {
+                        const col = document.createElement('div');
+                        col.className = 'col-md-4';
+                        
+                        const card = document.createElement('div');
+                        card.className = 'card h-100';
+                        
+                        const cardHeader = document.createElement('div');
+                        cardHeader.className = 'card-header';
+                        cardHeader.textContent = data.nama;
+                        
+                        const cardBody = document.createElement('div');
+                        cardBody.className = 'card-body';
+                        
+                        const cardText = document.createElement('p');
+                        cardText.className = 'card-text';
+                        cardText.textContent = data.deskripsi.substring(0, 100) + '...';
+                        
+                        const cardFooter = document.createElement('div');
+                        cardFooter.className = 'card-footer bg-transparent';
+                        
+                        const link = document.createElement('a');
+                        link.href = '#daftar';
+                        link.className = 'btn btn-primary btn-sm';
+                        link.textContent = 'Daftar Sekarang';
+                        
+                        cardFooter.appendChild(link);
+                        cardBody.appendChild(cardText);
+                        card.appendChild(cardHeader);
+                        card.appendChild(cardBody);
+                        card.appendChild(cardFooter);
+                        col.appendChild(card);
+                        highlightSection.appendChild(col);
+                    }
+                });
+            });
+        }
+
+        // Load schedule data
+        function loadSchedule() {
+            db.collection('jadwal').orderBy('tanggal').get().then((querySnapshot) => {
+                const scheduleTable = document.getElementById('scheduleTable');
+                let counter = 1;
+                
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const row = document.createElement('tr');
+                    
+                    row.innerHTML = `
+                        <td>${counter++}</td>
+                        <td>${data.nama_lomba}</td>
+                        <td>${new Date(data.tanggal.seconds * 1000).toLocaleDateString('id-ID')}</td>
+                        <td>${data.waktu}</td>
+                        <td>${data.lokasi}</td>
+                    `;
+                    
+                    scheduleTable.appendChild(row);
+                });
+            });
+        }
+
+        // Load participants
+        function loadParticipants() {
+            db.collection('peserta').where('status', '==', 'diverifikasi').get().then((querySnapshot) => {
+                const participantTable = document.getElementById('participantTable');
+                let counter = 1;
+                
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const row = document.createElement('tr');
+                    
+                    row.innerHTML = `
+                        <td>${counter++}</td>
+                        <td>${data.nama}</td>
+                        <td>${data.lomba}</td>
+                        <td>${data.asal}</td>
+                    `;
+                    
+                    participantTable.appendChild(row);
+                });
+                
+                // Add search functionality
+                document.getElementById('participantSearch').addEventListener('input', (e) => {
+                    const searchTerm = e.target.value.toLowerCase();
+                    const rows = participantTable.querySelectorAll('tr');
+                    
+                    rows.forEach(row => {
+                        const name = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
+                        const competition = row.querySelector('td:nth-child(3)').textContent.toLowerCase();
+                        
+                        if (name.includes(searchTerm) || competition.includes(searchTerm)) {
+                            row.style.display = '';
+                        } else {
+                            row.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+
+        // Load winners
+        function loadWinners() {
+            db.collection('pemenang').get().then((querySnapshot) => {
+                const winnersList = document.getElementById('winnersList');
+                
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const col = document.createElement('div');
+                    col.className = 'col-md-6 col-lg-4 mb-4';
+                    
+                    col.innerHTML = `
+                        <div class="card h-100">
+                            <div class="card-header bg-success text-white">
+                                ${data.nama_lomba}
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">Juara 1</h5>
+                                <p class="card-text">${data.juara1.nama} - ${data.juara1.asal}</p>
+                                
+                                <h5 class="card-title mt-3">Juara 2</h5>
+                                <p class="card-text">${data.juara2.nama} - ${data.juara2.asal}</p>
+                                
+                                <h5 class="card-title mt-3">Juara 3</h5>
+                                <p class="card-text">${data.juara3.nama} - ${data.juara3.asal}</p>
+                            </div>
+                        </div>
+                    `;
+                    
+                    winnersList.appendChild(col);
+                });
+            });
+        }
+
+        // Load contacts
+        function loadContacts() {
+            db.collection('kontak').get().then((querySnapshot) => {
+                const contactList = document.getElementById('contactList');
+                
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const col = document.createElement('div');
+                    col.className = 'col-md-6 mb-4';
+                    
+                    col.innerHTML = `
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">${data.nama}</h5>
+                                <h6 class="card-subtitle mb-2 text-muted">${data.jabatan}</h6>
+                                <p class="card-text">
+                                    <i class="fas fa-phone me-2"></i> ${data.telepon}<br>
+                                    <i class="fas fa-envelope me-2"></i> ${data.email}
+                                </p>
+                            </div>
+                        </div>
+                    `;
+                    
+                    contactList.appendChild(col);
+                });
+            });
+        }
+
+        // Handle registration form
+        document.getElementById('registrationForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const competitionId = document.getElementById('competition').value;
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const institution = document.getElementById('institution').value;
+            const address = document.getElementById('address').value;
+            
+            // Get competition name
+            const competitionName = document.getElementById('competition').options[document.getElementById('competition').selectedIndex].text;
+            
+            // Save participant data to Firestore
+            db.collection('peserta').add({
+                lomba_id: competitionId,
+                lomba: competitionName,
+                nama: fullName,
+                email: email,
+                telepon: phone,
+                asal: institution,
+                alamat: address,
+                status: 'menunggu',
+                tanggal_daftar: firebase.firestore.FieldValue.serverTimestamp()
+            }).then(() => {
+                // Show success message
+                document.getElementById('registrationSuccess').classList.remove('d-none');
+                document.getElementById('registrationForm').reset();
+                
+                // Scroll to success message
+                document.getElementById('registrationSuccess').scrollIntoView({ behavior: 'smooth' });
+            }).catch((error) => {
+                console.error('Error adding participant:', error);
+                alert('Gagal menyimpan data peserta. Silakan coba lagi.');
+            });
+        });
+
+        // Initialize all data when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCompetitions();
+            loadSchedule();
+            loadParticipants();
+            loadWinners();
+            loadContacts();
+        });
+    </script>
+</body>
+</html>
